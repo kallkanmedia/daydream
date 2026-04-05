@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daydream Production — Premium Collaboration</title>
+  <meta name="description" content="Daydream Production premium iş birliği ve ön başvuru sayfası." />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#090909;
+      --panel:rgba(255,255,255,0.04);
+      --line:rgba(255,255,255,0.12);
+      --soft:rgba(255,255,255,0.62);
+      --muted:rgba(255,255,255,0.42);
+      --cream:#f3efe8;
+      --text-dark:#151515;
+      --mouse-x: 50%;
+      --mouse-y: 50%;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:'Manrope',sans-serif;
+      background:var(--bg);
+      color:white;
+      overflow-x:hidden;
+    }
+
+    .font-display{font-family:'Cormorant Garamond',serif}
+
+    .noise::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      opacity:.04;
+      background-image: radial-gradient(rgba(255,255,255,.6) .55px, transparent .55px);
+      background-size:10px 10px;
+      mix-blend-mode:soft-light;
+      z-index:3;
+    }
+
+    .bg-radial{
+      position:fixed;
+      inset:0;
+      z-index:-4;
+      background:
+        radial-gradient(circle at top, rgba(255,255,255,0.08), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(255,255,255,0.05), transparent 25%);
+    }
+
+    .bg-aurora{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:-3;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255,255,255,0.10), transparent 25%),
+        radial-gradient(circle at 82% 12%, rgba(90,120,255,0.12), transparent 20%),
+        radial-gradient(circle at 68% 82%, rgba(255,255,255,0.07), transparent 24%);
+      filter:blur(44px);
+    }
+
+    .mouse-glow{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:-2;
+      background:
+        radial-gradient(
+          520px circle at var(--mouse-x) var(--mouse-y),
+          rgba(255,255,255,0.11),
+          rgba(120,120,255,0.06) 20%,
+          rgba(255,255,255,0.03) 35%,
+          transparent 62%
+        );
+      transition:background-position .08s linear;
+      filter:blur(8px);
+    }
+
+    .glass{
+      background:rgba(255,255,255,0.04);
+      backdrop-filter:blur(18px);
+      -webkit-backdrop-filter:blur(18px);
+      border:1px solid rgba(255,255,255,0.10);
+      box-shadow:0 10px 40px rgba(0,0,0,.28);
+    }
+
+    .lux-border{
+      position:relative;
+    }
+
+    .lux-border::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      border-radius:inherit;
+      padding:1px;
+      background:linear-gradient(135deg, rgba(255,255,255,.22), rgba(255,255,255,.04), rgba(255,255,255,.14));
+      -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      -webkit-mask-composite:xor;
+      mask-composite:exclude;
+      pointer-events:none;
+    }
+
+    .hero-media{
+      transform:translateY(var(--heroY,0px)) scale(var(--heroScale,1));
+      transition:transform .14s linear;
+      will-change:transform;
+    }
+
+    .fade-up{
+      opacity:0;
+      transform:translateY(34px);
+      transition:opacity .85s ease, transform .85s ease;
+    }
+    .fade-up.show{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    .fade-soft{
+      opacity:0;
+      transform:scale(.98);
+      transition:opacity .8s ease, transform .8s ease;
+    }
+    .fade-soft.show{
+      opacity:1;
+      transform:scale(1);
+    }
+
+    .hero-float{
+      animation:floatCard 6s ease-in-out infinite;
+    }
+    @keyframes floatCard{
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-10px)}
+    }
+
+    .shine{
+      position:relative;
+      overflow:hidden;
+    }
+    .shine::before{
+      content:"";
+      position:absolute;
+      inset:-120% auto auto -40%;
+      width:42%;
+      height:300%;
+      transform:rotate(20deg);
+      background:linear-gradient(to right, transparent, rgba(255,255,255,.12), transparent);
+      transition:transform .9s ease;
+    }
+    .shine:hover::before{
+      transform:translateX(380%) rotate(20deg);
+    }
+
+    .cta-btn{
+      transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+    }
+    .cta-btn:hover{
+      transform:translateY(-2px) scale(1.015);
+      box-shadow:0 16px 32px rgba(255,255,255,.08);
+    }
+
+    .work-card{
+      transition:transform .55s ease, box-shadow .55s ease;
+    }
+    .work-card:hover{
+      transform:translateY(-8px);
+      box-shadow:0 25px 60px rgba(0,0,0,.38);
+    }
+    .work-card img{
+      transition:transform 1s ease, filter .8s ease;
+    }
+    .work-card:hover img{
+      transform:scale(1.08);
+      filter:saturate(1.08);
+    }
+
+    .metric{
+      transition:transform .35s ease, background .35s ease;
+    }
+    .metric:hover{
+      transform:translateY(-4px);
+      background:rgba(255,255,255,0.06);
+    }
+
+    .modal-fade{ animation:fadeIn .22s ease; }
+    .modal-card{ animation:scaleIn .28s ease; }
+
+    @keyframes fadeIn{
+      from{opacity:0}
+      to{opacity:1}
+    }
+    @keyframes scaleIn{
+      from{opacity:0; transform:translateY(18px) scale(.97)}
+      to{opacity:1; transform:translateY(0) scale(1)}
+    }
+
+    .testimonial-anim{
+      animation:quoteFade .45s ease;
+    }
+    @keyframes quoteFade{
+      from{opacity:0; transform:translateY(12px)}
+      to{opacity:1; transform:translateY(0)}
+    }
+
+    .section-tag{ letter-spacing:.28em; }
+    .hero-title{ line-height:.98; }
+
+    .dark-select,
+    .dark-input,
+    .dark-textarea{
+      width:100%;
+      background:transparent;
+      color:white;
+      border:none;
+      border-bottom:1px solid rgba(255,255,255,.18);
+      padding:0 0 16px 0;
+      outline:none;
+      font-family:inherit;
+    }
+    .dark-input::placeholder,
+    .dark-textarea::placeholder{
+      color:rgba(255,255,255,.28);
+    }
+    .dark-input:focus,
+    .dark-textarea:focus,
+    .dark-select:focus{
+      border-bottom-color:rgba(255,255,255,.55);
+    }
+    .dark-select option{
+      background:#111;
+      color:white;
+    }
+  </style>
+</head>
+<body class="noise antialiased selection:bg-white selection:text-black">
+
+  <div class="bg-radial"></div>
+  <div class="bg-aurora"></div>
+  <div class="mouse-glow"></div>
+
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-black/60 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-10">
+      <div class="flex items-center gap-3">
+        <div class="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/5">
+          <i data-lucide="clapperboard" class="h-5 w-5 text-white"></i>
+        </div>
+        <div>
+          <div class="font-display text-2xl tracking-wide">DAYDREAM</div>
+          <div class="text-[11px] uppercase tracking-[0.35em] text-white/45">Production</div>
+        </div>
+      </div>
+
+      <nav class="hidden items-center gap-8 text-sm text-white/75 lg:flex">
+        <a href="#hizmetler" class="transition hover:text-white">Hizmetler</a>
+        <a href="#neden-biz" class="transition hover:text-white">Yaklaşımımız</a>
+        <a href="#secili-isler" class="transition hover:text-white">Seçili İşler</a>
+        <a href="#iletisim" class="transition hover:text-white">İletişim</a>
+      </nav>
+
+      <button onclick="openModal()" class="cta-btn rounded-full bg-white px-5 py-3 text-sm font-semibold text-black">
+        Başvuru yap
+      </button>
+    </div>
+  </header>
+
+  <section class="relative overflow-hidden">
+    <div class="hero-media absolute inset-0">
+      <img
+        src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2200&q=80"
+        alt="Daydream hero"
+        class="h-full w-full object-cover opacity-35"
+      />
+      <div class="absolute inset-0 bg-black/55"></div>
+      <div class="absolute inset-0 bg-gradient-to-b from-black/50 via-black/20 to-[#090909]"></div>
+    </div>
+
+    <div class="relative mx-auto grid min-h-[96vh] max-w-7xl items-center gap-14 px-6 py-20 lg:grid-cols-[1.1fr_0.9fr] lg:px-10">
+      <div class="fade-up max-w-3xl">
+        <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs uppercase section-tag text-white/70">
+          <i data-lucide="star" class="h-3.5 w-3.5"></i>
+          Premium Ön Başvuru Deneyimi
+        </div>
+
+        <h1 class="hero-title max-w-4xl font-display text-6xl tracking-tight text-white sm:text-7xl lg:text-[5.6rem]">
+          Her marka görünmek istemez.
+          <span class="block text-white/82">Bazıları hatırlanmak ister.</span>
+        </h1>
+
+        <p class="mt-8 max-w-2xl text-lg leading-8 text-white/72 sm:text-xl">
+          Daydream Production; güçlü bir görsel dil, sinematik prodüksiyon ve stratejik içerik sistemi ile markasını sıradanlıktan çıkarıp premium bir algıya taşımak isteyenler için çalışır.
+        </p>
+
+        <div class="mt-10 flex flex-wrap items-center gap-4">
+          <button onclick="openModal()" class="cta-btn rounded-full bg-white px-7 py-4 text-sm font-semibold text-black">
+            İş birliği için başvur
+          </button>
+
+          <a href="#secili-isler" class="cta-btn inline-flex items-center gap-2 rounded-full border border-white/20 px-7 py-4 text-sm font-medium text-white/85 hover:border-white/40 hover:bg-white/5">
+            Seçili işleri incele
+            <i data-lucide="arrow-right" class="h-4 w-4"></i>
+          </a>
+        </div>
+
+        <div class="mt-12 grid max-w-2xl grid-cols-1 gap-4 sm:grid-cols-3">
+          <div class="metric lux-border rounded-[1.4rem] bg-white/[0.04] px-5 py-5">
+            <div class="font-display text-4xl">25+</div>
+            <div class="mt-2 text-sm text-white/50">Tamamlanan premium proje</div>
+          </div>
+          <div class="metric lux-border rounded-[1.4rem] bg-white/[0.04] px-5 py-5">
+            <div class="font-display text-4xl">48h</div>
+            <div class="mt-2 text-sm text-white/50">İlk dönüş ortalaması</div>
+          </div>
+          <div class="metric lux-border rounded-[1.4rem] bg-white/[0.04] px-5 py-5">
+            <div class="font-display text-4xl">%92</div>
+            <div class="mt-2 text-sm text-white/50">Devam eden iş birliği</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fade-soft relative hero-float">
+        <div class="lux-border overflow-hidden rounded-[2rem] bg-white/5 shadow-2xl shadow-black/50 backdrop-blur-sm">
+          <img
+            src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=80"
+            alt="Creative production"
+            class="h-[620px] w-full object-cover"
+          />
+        </div>
+
+        <div class="glass absolute -bottom-6 left-6 rounded-2xl p-5">
+          <div class="text-xs uppercase section-tag text-white/42">Yaklaşımımız</div>
+          <div class="mt-2 text-lg text-white">Strateji. Estetik. Sistem.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="hizmetler" class="mx-auto max-w-7xl px-6 py-28 lg:px-10">
+    <div class="grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:items-end">
+      <div class="fade-up">
+        <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-xs uppercase section-tag text-white/55">
+          <i data-lucide="sparkles" class="h-3.5 w-3.5"></i>
+          Ne yapıyoruz
+        </div>
+        <h2 class="mt-4 font-display text-5xl leading-tight">
+          Markanız için sadece içerik değil, bütün bir algı inşa ediyoruz.
+        </h2>
+      </div>
+
+      <p class="fade-up max-w-2xl text-lg leading-8 text-white/68">
+        Her işte aynı şablonla ilerlemiyoruz. Markanın sektörüne, hedef kitlesine ve büyüme niyetine göre hem görsel dili hem de içerik sistemini özel olarak kurguluyoruz.
+      </p>
+    </div>
+
+    <div class="mt-14 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+      <div class="fade-up shine lux-border rounded-[1.75rem] bg-white/[0.03] p-7 shadow-xl shadow-black/20 hover:bg-white/[0.05]">
+        <div class="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-white/5">
+          <i data-lucide="film" class="h-6 w-6 text-white"></i>
+        </div>
+        <h3 class="mt-6 font-display text-3xl">Kreatif Yönlendirme</h3>
+        <p class="mt-4 text-base leading-7 text-white/62">
+          Markanızın nasıl görüneceğini, nasıl hissedileceğini ve nasıl hatırlanacağını birlikte tasarlıyoruz.
+        </p>
+      </div>
+
+      <div class="fade-up shine lux-border rounded-[1.75rem] bg-white/[0.03] p-7 shadow-xl shadow-black/20 hover:bg-white/[0.05]">
+        <div class="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-white/5">
+          <i data-lucide="camera" class="h-6 w-6 text-white"></i>
+        </div>
+        <h3 class="mt-6 font-display text-3xl">Prodüksiyon</h3>
+        <p class="mt-4 text-base leading-7 text-white/62">
+          Konseptten çekime, kurgu ve teslimata kadar tüm süreci tek çatı altında yönetiyoruz.
+        </p>
+      </div>
+
+      <div class="fade-up shine lux-border rounded-[1.75rem] bg-white/[0.03] p-7 shadow-xl shadow-black/20 hover:bg-white/[0.05]">
+        <div class="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-white/5">
+          <i data-lucide="sparkles" class="h-6 w-6 text-white"></i>
+        </div>
+        <h3 class="mt-6 font-display text-3xl">İçerik Sistemi</h3>
+        <p class="mt-4 text-base leading-7 text-white/62">
+          Sadece tekil işler değil, düzenli ve güçlü bir marka görünürlüğü kuran içerik sistemi oluşturuyoruz.
+        </p>
+      </div>
+
+      <div class="fade-up shine lux-border rounded-[1.75rem] bg-white/[0.03] p-7 shadow-xl shadow-black/20 hover:bg-white/[0.05]">
+        <div class="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-white/5">
+          <i data-lucide="briefcase" class="h-6 w-6 text-white"></i>
+        </div>
+        <h3 class="mt-6 font-display text-3xl">Marka Konumlandırma</h3>
+        <p class="mt-4 text-base leading-7 text-white/62">
+          Sizi sektörde sadece görünür değil, ayırt edilir ve premium algılanır hale getiriyoruz.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="neden-biz" class="bg-[#f3f0eb] text-[#151515]">
+    <div class="mx-auto grid max-w-7xl gap-14 px-6 py-28 lg:grid-cols-[0.95fr_1.05fr] lg:px-10">
+      <div class="fade-up">
+        <div class="grid grid-cols-3 gap-5 text-center">
+          <div>
+            <div class="mx-auto mb-3 h-14 w-14 rounded-full border border-black/10 bg-black/5"></div>
+            <div class="font-display text-3xl leading-tight">Zamanınızı korur.</div>
+          </div>
+          <div>
+            <div class="mx-auto mb-3 h-14 w-14 rounded-full border border-black/10 bg-black/5"></div>
+            <div class="font-display text-3xl leading-tight">Markanızı özelleştirir.</div>
+          </div>
+          <div>
+            <div class="mx-auto mb-3 h-14 w-14 rounded-full border border-black/10 bg-black/5"></div>
+            <div class="font-display text-3xl leading-tight">Algınızı güçlendirir.</div>
+          </div>
+        </div>
+
+        <div class="mt-12 space-y-4 text-xl leading-10 text-black/84">
+          <div class="flex items-start gap-3"><i data-lucide="check" class="mt-1 h-5 w-5 shrink-0"></i><span>Sınırlı sayıda marka ile çalışma modeli</span></div>
+          <div class="flex items-start gap-3"><i data-lucide="check" class="mt-1 h-5 w-5 shrink-0"></i><span>Premium görsel dil ve sinematik yaklaşım</span></div>
+          <div class="flex items-start gap-3"><i data-lucide="check" class="mt-1 h-5 w-5 shrink-0"></i><span>Strateji + prodüksiyon + kurgu tek ekipte</span></div>
+          <div class="flex items-start gap-3"><i data-lucide="check" class="mt-1 h-5 w-5 shrink-0"></i><span>Süreç boyunca net iletişim ve hızlı dönüş</span></div>
+          <div class="flex items-start gap-3"><i data-lucide="check" class="mt-1 h-5 w-5 shrink-0"></i><span>Sosyal medya için performans odaklı içerik yapısı</span></div>
+          <div class="flex items-start gap-3"><i data-lucide="check" class="mt-1 h-5 w-5 shrink-0"></i><span>Markaya özel planlanan çekim ve yayın sistemi</span></div>
+        </div>
+
+        <p class="mt-10 max-w-2xl text-xl leading-9 text-black/74">
+          Daydream Production hızlı içerik üretimi için değil; doğru müşteriyle, doğru dilde, uzun vadeli ve etkili bir marka görünümü kurmak için çalışır.
+        </p>
+      </div>
+
+      <div class="fade-soft overflow-hidden rounded-[2rem] shadow-2xl shadow-black/10">
+        <img
+          src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=80"
+          alt="Luxury aerial"
+          class="h-full min-h-[680px] w-full object-cover"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section id="secili-isler" class="mx-auto max-w-7xl px-6 py-28 lg:px-10">
+    <div class="mb-14 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div class="fade-up">
+        <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-xs uppercase section-tag text-white/55">
+          <i data-lucide="image" class="h-3.5 w-3.5"></i>
+          Seçili İşler
+        </div>
+        <h2 class="font-display text-5xl">Deneyim, atmosfer ve algı odaklı seçili projeler.</h2>
+      </div>
+      <p class="fade-up max-w-xl text-base leading-7 text-white/60">
+        Buraya daha sonra gerçek Daydream Production projeleri, case study görselleri ve marka hikâyeleri eklenebilir.
+      </p>
+    </div>
+
+    <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+      <article class="fade-up work-card group relative overflow-hidden rounded-[1.75rem]">
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=80" class="h-[440px] w-full object-cover" alt="Restoran">
+        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/15 to-transparent"></div>
+        <div class="absolute inset-x-0 bottom-0 p-7">
+          <p class="text-sm italic text-white/72">Restoran</p>
+          <h3 class="mt-3 max-w-md font-display text-4xl leading-tight">Deneyimi sadece göstermek değil, hissettirmek.</h3>
+        </div>
+      </article>
+
+      <article class="fade-up work-card group relative overflow-hidden rounded-[1.75rem]">
+        <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1400&q=80" class="h-[440px] w-full object-cover" alt="Moda">
+        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/15 to-transparent"></div>
+        <div class="absolute inset-x-0 bottom-0 p-7">
+          <p class="text-sm italic text-white/72">Moda</p>
+          <h3 class="mt-3 max-w-md font-display text-4xl leading-tight">Ürünü değil, etrafındaki arzuyu çekmek.</h3>
+        </div>
+      </article>
+
+      <article class="fade-up work-card group relative overflow-hidden rounded-[1.75rem]">
+        <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1400&q=80" class="h-[440px] w-full object-cover" alt="Mekân">
+        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/15 to-transparent"></div>
+        <div class="absolute inset-x-0 bottom-0 p-7">
+          <p class="text-sm italic text-white/72">Mekân</p>
+          <h3 class="mt-3 max-w-md font-display text-4xl leading-tight">Bir alanı içerikle karaktere dönüştürmek.</h3>
+        </div>
+      </article>
+
+      <article class="fade-up work-card group relative overflow-hidden rounded-[1.75rem]">
+        <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1400&q=80" class="h-[440px] w-full object-cover" alt="Kampanya">
+        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/15 to-transparent"></div>
+        <div class="absolute inset-x-0 bottom-0 p-7">
+          <p class="text-sm italic text-white/72">Kampanya</p>
+          <h3 class="mt-3 max-w-md font-display text-4xl leading-tight">Dikkat çeken değil, akılda kalan kampanya dili.</h3>
+        </div>
+      </article>
+
+      <article class="fade-up work-card group relative overflow-hidden rounded-[1.75rem]">
+        <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=1400&q=80" class="h-[440px] w-full object-cover" alt="Etkinlik">
+        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/15 to-transparent"></div>
+        <div class="absolute inset-x-0 bottom-0 p-7">
+          <p class="text-sm italic text-white/72">Etkinlik</p>
+          <h3 class="mt-3 max-w-md font-display text-4xl leading-tight">Anı belgelemek değil, sahneyi büyütmek.</h3>
+        </div>
+      </article>
+
+      <article class="fade-up work-card group relative overflow-hidden rounded-[1.75rem]">
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1400&q=80" class="h-[440px] w-full object-cover" alt="Kurumsal">
+        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/15 to-transparent"></div>
+        <div class="absolute inset-x-0 bottom-0 p-7">
+          <p class="text-sm italic text-white/72">Kurumsal</p>
+          <h3 class="mt-3 max-w-md font-display text-4xl leading-tight">Profesyonel görünümden öte, güçlü bir algı inşa etmek.</h3>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="border-y border-white/10 bg-[#0d0d0d]">
+    <div class="mx-auto max-w-5xl px-6 py-28 text-center lg:px-10">
+      <div class="fade-up inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-xs uppercase section-tag text-white/55">
+        <i data-lucide="quote" class="h-3.5 w-3.5"></i>
+        Görüşler
+      </div>
+
+      <h2 class="fade-up mt-4 font-display text-5xl">Birlikte çalıştığımız markalar ne diyor?</h2>
+
+      <div class="mx-auto mt-12 max-w-3xl">
+        <p id="testimonial-quote" class="testimonial-anim text-2xl leading-10 text-white/85 sm:text-3xl sm:leading-[1.7]"></p>
+        <div id="testimonial-author" class="testimonial-anim mt-6 text-sm uppercase tracking-[0.25em] text-white/45"></div>
+      </div>
+
+      <div class="mt-10 flex items-center justify-center gap-3">
+        <button onclick="setTestimonial(0)" class="testimonial-dot h-3 w-3 rounded-full bg-white" aria-label="Yorum 1"></button>
+        <button onclick="setTestimonial(1)" class="testimonial-dot h-3 w-3 rounded-full bg-white/25 hover:bg-white/50" aria-label="Yorum 2"></button>
+        <button onclick="setTestimonial(2)" class="testimonial-dot h-3 w-3 rounded-full bg-white/25 hover:bg-white/50" aria-label="Yorum 3"></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative overflow-hidden">
+    <div class="absolute inset-0">
+      <img
+        src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=2200&q=80"
+        alt="Final CTA background"
+        class="h-full w-full object-cover opacity-35"
+      />
+      <div class="absolute inset-0 bg-black/55"></div>
+    </div>
+
+    <div class="relative mx-auto max-w-7xl px-6 py-32 lg:px-10">
+      <div class="fade-soft lux-border mx-auto max-w-4xl rounded-[2rem] bg-black/35 p-10 text-center shadow-2xl shadow-black/40 backdrop-blur-md sm:p-14">
+        <h2 class="font-display text-5xl leading-tight sm:text-6xl">
+          Eğer size uygunsa,
+          <span class="block">birlikte güçlü bir şey inşa edelim.</span>
+        </h2>
+        <p class="mx-auto mt-8 max-w-2xl text-lg leading-8 text-white/74">
+          Başvurunuzu bırakın. Ekibimiz projenizi değerlendirip size en kısa sürede dönüş yapsın. Bu sayfa, doğru iş ortaklıkları için hazırlandı.
+        </p>
+        <button onclick="openModal()" class="cta-btn mt-10 rounded-full bg-white px-8 py-4 text-sm font-semibold text-black">
+          Başvuru formunu aç
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <footer id="iletisim" class="border-t border-white/10 bg-black">
+    <div class="mx-auto grid max-w-7xl gap-10 px-6 py-14 lg:grid-cols-[1fr_auto] lg:px-10">
+      <div>
+        <div class="font-display text-4xl">DAYDREAM PRODUCTION</div>
+        <p class="mt-4 max-w-xl text-base leading-7 text-white/60">
+          Sinematik içerik, premium marka görünürlüğü ve stratejik prodüksiyon çözümleri.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-5 text-sm text-white/70">
+          <div class="inline-flex items-center gap-2"><i data-lucide="mail" class="h-4 w-4"></i> hello@daydreamproduction.com</div>
+          <div class="inline-flex items-center gap-2"><i data-lucide="phone" class="h-4 w-4"></i> +389 70 000 000</div>
+          <div class="inline-flex items-center gap-2"><i data-lucide="globe" class="h-4 w-4"></i> Skopje / Worldwide</div>
+        </div>
+      </div>
+
+      <div class="flex items-end">
+        <button onclick="openModal()" class="cta-btn rounded-full border border-white/20 px-7 py-4 text-sm font-medium text-white hover:border-white/40 hover:bg-white/5">
+          İş birliği başvurusu
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="modal-fade absolute inset-0" onclick="closeModal()"></div>
+
+    <div class="modal-card relative max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-[2rem] border border-white/10 bg-[#111111] p-7 shadow-2xl shadow-black/60 sm:p-10">
+      <button onclick="closeModal()" class="absolute right-5 top-5 flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/80 transition hover:bg-white/10 hover:text-white">
+        <i data-lucide="x" class="h-5 w-5"></i>
+      </button>
+
+      <div id="form-view">
+        <div class="pr-16">
+          <p class="text-sm uppercase tracking-[0.3em] text-white/40">Ön başvuru</p>
+          <h3 class="mt-4 font-display text-5xl">İş birliği başvurusu</h3>
+          <p class="mt-5 max-w-2xl text-base leading-7 text-white/65">
+            Aşağıdaki formu doldurun. Ekibimiz markanızı, ihtiyaçlarınızı ve proje kapsamını değerlendirip sizinle iletişime geçsin.
+          </p>
+        </div>
+
+        <form id="applicationForm" class="mt-10 space-y-8">
+          <div class="grid gap-8 sm:grid-cols-2">
+            <div>
+              <label class="mb-3 block text-sm uppercase tracking-[0.25em] text-white/55">Ad Soyad</label>
+              <input name="adSoyad" class="dark-input" placeholder="Adınız ve soyadınız" required>
+            </div>
+            <div>
+              <label class="mb-3 block text-sm uppercase tracking-[0.25em] text-white/55">Marka / İşletme Adı</label>
+              <input name="marka" class="dark-input" placeholder="Marka adınız" required>
+            </div>
+          </div>
+
+          <div class="grid gap-8 sm:grid-cols-2">
+            <div>
+              <label class="mb-3 block text-sm uppercase tracking-[0.25em] text-white/55">E-posta</label>
+              <input type="email" name="email" class="dark-input" placeholder="ornek@email.com" required>
+            </div>
+            <div>
+              <label class="mb-3 block text-sm uppercase tracking-[0.25em] text-white/55">Telefon</label>
+              <input name="telefon" class="dark-input" placeholder="+389 ..." required>
+            </div>
+          </div>
+
+          <div class="grid gap-8 sm:grid-cols-2">
+            <div>
+              <label class="mb-3 block text-sm uppercase tracking-[0.25em] text-white/55">Website / Instagram</label>
+              <input name="website" class="dark-input" placeholder="Website veya Instagram linki">
+            </div>
+            <div>
+              <label class="mb-3 block text-sm uppercase tracking-[0.25em] text-white/55">Zamanlama</label>
+              <input name="zaman" class="dark-input" placeholder="Ne zaman başlamak istiyorsunuz?">
+            </div>
+          </div>
+
+          <div class="grid gap-8 sm:grid-cols-2">
+            <div>
+              <label class="mb-3 block text-sm uppercase tracking-[0.25em] text-white/55">Aylık Bütçe</label>
+              <select name="butce" class="dark-select">
+                <option value="Bütçe aralığı seçin">Bütçe aralığı seçin</option>
+                <option value="500€ - 1.000€">500€ - 1.000€</option>
+                <option value="1.000€ - 2.500€">1.000€ - 2.500€</option>
+                <option value="2.500€ - 5.000€">2.500€ - 5.000€</option>
+                <option value="5.000€+">5.000€+</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="mb-3 block text-sm uppercase tracking-[0.25em] text-white/55">İhtiyaç Alanı</label>
+              <select name="ihtiyac" class="dark-select">
+                <option value="İhtiyaç alanı seçin">İhtiyaç alanı seçin</option>
+                <option value="Sosyal medya içerik üretimi">Sosyal medya içerik üretimi</option>
+                <option value="Reels / kısa video prodüksiyonu">Reels / kısa video prodüksiyonu</option>
+                <option value="Marka tanıtım filmi">Marka tanıtım filmi</option>
+                <option value="Fotoğraf çekimi">Fotoğraf çekimi</option>
+                <option value="Aylık içerik sistemi">Aylık içerik sistemi</option>
+                <option value="Diğer">Diğer</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="mb-3 block text-sm uppercase tracking-[0.25em] text-white/55">Bizi nereden buldunuz?</label>
+            <input name="kaynak" class="dark-input" placeholder="Instagram, referans, Google, LinkedIn...">
+          </div>
+
+          <div>
+            <label class="mb-3 block text-sm uppercase tracking-[0.25em] text-white/55">Neden bizimle çalışmak istiyorsunuz?</label>
+            <textarea name="nedenBiz" class="dark-textarea min-h-[120px]" placeholder="Sizi bize çeken şeyi kısaca anlatın"></textarea>
+          </div>
+
+          <div>
+            <label class="mb-3 block text-sm uppercase tracking-[0.25em] text-white/55">Proje detayları</label>
+            <textarea name="detay" class="dark-textarea min-h-[140px]" placeholder="Nasıl bir içerik veya hizmet aradığınızı detaylandırın" required></textarea>
+          </div>
+
+          <div class="space-y-4 pt-2">
+            <label class="flex cursor-pointer items-start gap-3 text-sm leading-6 text-white/70">
+              <input type="checkbox" name="newsletter" class="mt-1 h-5 w-5 rounded border-white/20 bg-transparent">
+              Güncellemeler ve yeni projeler hakkında e-posta almak istiyorum.
+            </label>
+
+            <label class="flex cursor-pointer items-start gap-3 text-sm leading-6 text-white/80">
+              <input type="checkbox" name="onay" id="onay" class="mt-1 h-5 w-5 rounded border-white/20 bg-transparent" required>
+              Paylaştığım bilgilerin değerlendirme ve iletişim amacıyla kullanılmasını kabul ediyorum.
+            </label>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-6">
+            <p class="text-sm text-white/40">* Bu form ön başvuru içindir. Uygun projeler için ekibimiz sizinle iletişime geçer.</p>
+            <button type="submit" class="cta-btn rounded-full bg-white px-8 py-4 text-sm font-semibold text-black">
+              Başvuruyu gönder
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div id="success-view" class="hidden py-16 text-center">
+        <div class="mx-auto flex h-20 w-20 items-center justify-center rounded-full border border-white/10 bg-white/5">
+          <i data-lucide="check" class="h-10 w-10"></i>
+        </div>
+        <h3 class="mt-8 font-display text-5xl">Başvurunuz alındı.</h3>
+        <p class="mx-auto mt-5 max-w-xl text-base leading-7 text-white/65">
+          İlginiz için teşekkür ederiz. Ekibimiz bilgilerinizi değerlendirdikten sonra size en kısa sürede geri dönüş sağlayacaktır.
+        </p>
+        <button onclick="resetAndCloseModal()" class="cta-btn mt-10 rounded-full bg-white px-8 py-4 text-sm font-semibold text-black">
+          Sayfaya dön
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    const testimonials = [
+      {
+        quote: "Daydream Production sadece içerik üretmedi. Markamızın dışarıdan nasıl göründüğünü tamamen değiştirdi.",
+        author: "Müşteri Yorumu"
+      },
+      {
+        quote: "Süreç çok netti, sonuçlar ise beklediğimizden daha güçlüydü. Premium bir ekip ile çalıştığımız her aşamada hissedildi.",
+        author: "Marka Sahibi"
+      },
+      {
+        quote: "Görsel kalite, iletişim ve hız bir araya gelince ortaya gerçekten farklı bir iş çıkıyor.",
+        author: "İş Ortağı"
+      }
+    ];
+
+    let testimonialIndex = 0;
+    const quoteEl = document.getElementById("testimonial-quote");
+    const authorEl = document.getElementById("testimonial-author");
+    const dots = document.querySelectorAll(".testimonial-dot");
+
+    function renderTestimonial() {
+      quoteEl.classList.remove("testimonial-anim");
+      authorEl.classList.remove("testimonial-anim");
+
+      quoteEl.textContent = `“${testimonials[testimonialIndex].quote}”`;
+      authorEl.textContent = testimonials[testimonialIndex].author;
+
+      dots.forEach((dot, index) => {
+        dot.className = `testimonial-dot h-3 w-3 rounded-full transition ${
+          index === testimonialIndex ? "bg-white" : "bg-white/25 hover:bg-white/50"
+        }`;
+      });
+
+      requestAnimationFrame(() => {
+        quoteEl.classList.add("testimonial-anim");
+        authorEl.classList.add("testimonial-anim");
+      });
+    }
+
+    function setTestimonial(index) {
+      testimonialIndex = index;
+      renderTestimonial();
+    }
+
+    renderTestimonial();
+    setInterval(() => {
+      testimonialIndex = (testimonialIndex + 1) % testimonials.length;
+      renderTestimonial();
+    }, 4500);
+
+    const modal = document.getElementById("modal");
+    const formView = document.getElementById("form-view");
+    const successView = document.getElementById("success-view");
+    const applicationForm = document.getElementById("applicationForm");
+
+    function openModal() {
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    function resetAndCloseModal() {
+      applicationForm.reset();
+      successView.classList.add("hidden");
+      formView.classList.remove("hidden");
+      closeModal();
+    }
+
+    applicationForm.addEventListener("submit", function(e) {
+      e.preventDefault();
+      const onay = document.getElementById("onay");
+      if (!onay.checked) return;
+
+      formView.classList.add("hidden");
+      successView.classList.remove("hidden");
+      lucide.createIcons();
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add("show");
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll(".fade-up, .fade-soft").forEach((el) => observer.observe(el));
+
+    const heroMedia = document.querySelector(".hero-media");
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY;
+      const heroY = Math.min(y * 0.18, 90);
+      const heroScale = 1 + Math.min(y * 0.00012, 0.06);
+      heroMedia.style.setProperty("--heroY", `${heroY}px`);
+      heroMedia.style.setProperty("--heroScale", heroScale);
+    });
+
+    window.addEventListener("mousemove", (e) => {
+      const x = (e.clientX / window.innerWidth) * 100;
+      const y = (e.clientY / window.innerHeight) * 100;
+      document.documentElement.style.setProperty("--mouse-x", `${x}%`);
+      document.documentElement.style.setProperty("--mouse-y", `${y}%`);
+    });
+  </script>
+</body>
+</html>
